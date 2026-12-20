@@ -1,0 +1,29 @@
+<launch>
+  <arg name="map_file" default="$(find eas_5022241088)/maps/map.yaml" />
+  <arg name="waypoints_file" default="$(find eas_5022241088)/config/patrol_points.yaml" />
+  <arg name="use_navigation" default="false" />
+  <arg name="initial_mode" default="IDLE" />
+
+  <rosparam file="$(arg waypoints_file)" command="load" ns="mission_manager" />
+
+  <group if="$(arg use_navigation)">
+    <node pkg="map_server" type="map_server" name="map_server" args="$(arg map_file)" />
+    <include file="$(find turtlebot3_navigation)/launch/amcl.launch" />
+    <include file="$(find turtlebot3_navigation)/launch/move_base.launch">
+      <arg name="model" value="burger" />
+    </include>
+  </group>
+
+  <node pkg="eas_5022241088" type="safety_monitor.py" name="safety_monitor" output="screen">
+    <param name="warn_dist" value="0.45" />
+  </node>
+
+  <node pkg="eas_5022241088" type="mission_manager.py" name="mission_manager" output="screen">
+    <param name="initial_mode" value="$(arg initial_mode)" />
+    <param name="wait_for_move_base" value="$(arg use_navigation)" />
+  </node>
+
+  <node pkg="eas_5022241088" type="mission_recorder.py" name="mission_recorder" output="screen">
+    <param name="log_file" value="/home/graciella-stephanie/EAS-SRO_Ganjil26-27/docs_stage2/mission_log.jsonl" />
+  </node>
+</launch>
