@@ -12,7 +12,7 @@ export TURTLEBOT3_MODEL=burger
 rosrun tf view_frames                  # menghasilkan frames.pdf
 rqt_graph
 ```
-[*File* pohon TF (PDF)](./frames.pdf)
+[*File* pohon TF (PDF)](./frames.pdf)    
 [*Screenshot rqt_graph* (PNG)](./rqt_graph.png)
 ### 3. Pemetaan SLAM (`gmapping`)
   * Terminal 1: Simulasi Gazebo
