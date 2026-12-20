@@ -77,4 +77,4 @@ Pastikan parameter waypoint pada `config/patrol_points.yaml` (`waypoints`) telah
     rosservice call /set_patrol_mode "mode: 'PATROL'"
     ```
 ## Link Google Drive:
-[mapping.bag dan mission.bag](https://drive.google.com/drive/folders/12F_ZxI5uszL2bly7uBThZiKG6B445i56?usp=drive_link)
+[mapping.bag dan mission.bag](https://its.id/m/5022241088_EAS-SRO_gdrive-fileROSBAG)
