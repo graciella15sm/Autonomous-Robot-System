@@ -1,0 +1,29 @@
+frame_id: "map"
+return_to_start: true
+goal_timeout_sec: 120.0
+waypoints:
+  - name: "WP1_Ruang_Awal_Utara"
+    room: "Room_1"
+    x: -2.0
+    y: 1.0
+    yaw: 0.0
+  - name: "WP2_Ruang_Tengah"
+    room: "Room_2"
+    x: 1.5
+    y: 1.0
+    yaw: 1.5708
+  - name: "WP3_Ruang_Timur"
+    room: "Room_3"
+    x: 2.5
+    y: -1.5
+    yaw: 3.14159
+  - name: "WP4_Ruang_Selatan"
+    room: "Room_4"
+    x: -1.5
+    y: -2.0
+    yaw: -1.5708
+  - name: "WP0_Kembali_Awal"
+    room: "Start"
+    x: -3.5
+    y: 0.0
+    yaw: 0.0
